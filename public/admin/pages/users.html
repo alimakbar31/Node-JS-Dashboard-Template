@@ -1,0 +1,135 @@
+<!-- PAGE HEADER -->
+<div class="mb-3">
+  <h4 class="mb-3">User Management</h4>
+
+  <div class="d-flex justify-content-between align-items-center gap-2">
+    <!-- SEARCH -->
+    <div class="position-relative" style="max-width: 320px; width:100%;">
+      <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+      <input type="text" class="form-control ps-5" id="searchUser" placeholder="Search by Badge ID or Name">
+    </div>
+
+    <!-- ADD USER -->
+    <div class="d-flex gap-2">
+      <button class="btn btn-outline-secondary" id="btnImport">
+        <i class="bi bi-upload"></i> Import Excel
+      </button>
+
+      <button class="btn btn-primary" id="btnAddUser">
+        <i class="bi bi-plus"></i> Add User
+      </button>
+    </div>
+
+  </div>
+</div>
+
+
+
+<!-- USERS TABLE -->
+<div class="card shadow-sm border-0">
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0 align-middle" id="usersTable">
+      <thead class="table-light">
+        <tr>
+          <th>No.</th>
+          <th>Nama</th>
+          <th>Badge ID</th>
+          <th>Role</th>
+          <th width="120" class="text-center">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Data akan di-render via jQuery / backend -->
+      </tbody>
+    </table>
+    <div class="d-flex justify-content-between align-items-center mt-3 px-3 pb-3">
+      <small class="text-muted" id="paginationInfo"></small>
+      <nav>
+        <ul class="pagination pagination-sm mb-0" id="pagination"></ul>
+      </nav>
+    </div>
+
+
+  </div>
+</div>
+
+
+<!-- USER MODAL -->
+<div class="modal fade" id="userModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="userModalTitle">Add User</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <form id="userForm">
+          <input type="hidden" id="user_id">
+
+          <div class="mb-3">
+            <label class="form-label">Nama</label>
+            <input type="text" class="form-control" id="name">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Badge ID</label>
+            <input type="text" class="form-control" id="badge_id">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control" id="password">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Role</label>
+            <select class="form-select" id="role" name="role">
+              <option value="admin">Admin</option>
+              <option value="karyawan" selected>Karyawan</option>
+            </select>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary" id="btnSaveUser">Save</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- Modal Import Excel -->
+<div class="modal fade" id="importModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Import User (Excel)</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <input type="file" id="excelFile" class="form-control" accept=".xlsx,.xls">
+
+        <div class="d-flex justify-content-between align-items-center mt-2">
+          <small class="text-muted">
+            Kolom wajib: name, badge_id, password, role
+          </small>
+
+          <a href="assets/file/users_templates.xlsx" class="text-decoration-none small">
+            <i class="bi bi-download"></i> Download Template
+          </a>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary" id="btnUploadExcel">Upload</button>
+      </div>
+
+    </div>
+  </div>
+</div>
